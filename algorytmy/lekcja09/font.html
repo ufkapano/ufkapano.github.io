@@ -12,7 +12,7 @@
 
 <h3>WPROWADZENIE</h3>
 
-<p>Moduł <em>font</em> służy do ładowania i renderowania fontów.
+<p>Moduł <em>pygame.font</em> służy do ładowania i renderowania fontów.
 
 <hr><pre>
 # Create a new Font object from a file.
@@ -83,10 +83,10 @@ while True:
             sys.exit(0)
 
     # DRAWING
-    screen.fill(black)   # na nowo czarny ekran
     text = "counter {}".format(counter // FPS)
     text_surf = font.render(text, True, white)
     text_rect = text_surf.get_rect(center=(width // 2, height // 2))
+    screen.fill(black)   # na nowo czarny ekran
     screen.blit(text_surf, text_rect)
 
     pygame.display.flip()

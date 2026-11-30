@@ -12,9 +12,9 @@
 
 <h3>WPROWADZENIE</h3>
 
-<p>Moduł <em>key</em> służy do obsługi klawiatury.
+<p>Moduł <em>pygame.key</em> służy do obsługi klawiatury.
 
-<p>Po naciśnięciu i zwolnieniu klawisza klawiatury kolejka zdarzeń 
+<p>Po naciśnięciu i po zwolnieniu klawisza klawiatury kolejka zdarzeń 
 <em>pygame.event</em> otrzymuje odpowiednio zdarzenia typu 
 <em>pygame.KEYDOWN</em> i <em>pygame.KEYUP</em>.
 Oba zdarzenia mają atrybuty <em>key</em> (ID klawisza, liczba int)
@@ -22,12 +22,16 @@ oraz <em>mod</em> (maska bitowa klawiszy modyfikujących).
 
 <p>Faktycznie mamy dwa sposoby na sprawdzenie, co robi urządzenie wejściowe
 (<em>input device</em>).
-<br>(1) Bezpośrednie sprawdzenie stanu urządzenia, np. przez
+
+<ol>
+
+<li>Bezpośrednie sprawdzenie stanu urządzenia, np. przez
 <em>pygame.key.get_pressed()</em> [moduł <em>pygame.key</em>]
 lub <em>pygame.mouse.get_pressed()</em> [moduł <em>pygame.mouse</em>].
 Otrzymamy stan urządzenia <strong>w chwili wywołania funkcji</strong>.
 Problemem może być "zgubienie" jakiegoś zdarzenia.
-<br>(2) Sprawdzenie atrybutów zdarzenia pobranego z kolejki zdarzeń
+
+<li>Sprawdzenie atrybutów zdarzenia pobranego z kolejki zdarzeń
 [moduł <em>pygame.event</em>].
 Tutaj analizujemy zdarzenie, które nastąpiło <strong>w przeszłości</strong>, 
 mniej lub bardziej odległej od chwili obecnej.
@@ -35,7 +39,10 @@ Zaletą jest pewność, ze zdarzenia będą czekały w kolejce na przetworzenie.
 Pojawia się problem ze stwierdzeniem, czy dwa klawisze są wciśnięte 
 jednocześnie, czy nie. Trzeba pamiętać, że jeden klawisz jest wciśnięty,
 ale jeszcze nie zwolniony.
-<br>Wnioski: należy wybrać takie podejście, które najlepiej spełni
+
+</ol>
+
+<p>Wnioski: należy wybrać takie podejście, które najlepiej spełni
 nasze oczekiwania. Przy (1) mamy szybką reakcję, przy (2) mamy pewność, 
 że nie zgubimy żadnego naciśnięcia klawisza.
 

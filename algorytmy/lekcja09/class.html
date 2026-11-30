@@ -27,7 +27,7 @@ class Box(pygame.sprite.Sprite):
         self.rect = self.image.get_rect()   # powstaje rect
 
     def update(self):
-        self.image.fill(self.color)
+        self.image.fill(self.color)   # możliwa zmiana koloru
 
 class Game:
 
@@ -83,13 +83,12 @@ class Game:
             self.update()
             self.draw()
             self.clock.tick(self.FPS)
-
         pygame.quit()   # deactivates the Pygame library
 
 if __name__ == "__main__":
     game = Game()
     game.play()
-    # dalsze instrukcje bez pygame ...
+    # dalsze instrukcje bez korzystania z pygame ...
 </pre><hr>
 
 </body>

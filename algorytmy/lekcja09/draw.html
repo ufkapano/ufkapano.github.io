@@ -16,7 +16,7 @@
 
 <h3>WPROWADZENIE</h3>
 
-<p>Moduł <em>draw</em> służy do rysowania prostych kształtów na ekranie.
+<p>Moduł <em>pygame.draw</em> służy do rysowania prostych kształtów na ekranie.
 Funkcje rysujące zwykle przyjmują jako argumenty powierzchnię do rysowania
 (obiekt <em>pygame.Surface</em>), kolor, prostokąt dla kształtu 
 (obiekt <em>pygame.Rect</em>).
@@ -128,17 +128,27 @@ rect1.collidelistall(rect_list)   # return indices
 <h3>KSZTAŁTY</h3>
 
 <hr><pre>
-# Funkcje zwracają obiekt Rect.
+# Funkcje zwracają obiekt Rect (bounding area).
 # Argumenty w postaci słów kluczowych można podawać dopiero w Pygame 2.
 
-pygame.draw.rect(surface, color, rect, width=0)
+pygame.draw.rect(surface, color, rect)
 pygame.draw.rect(screen, green, rect)   # wypełniony prostokąt
+pygame.draw.rect(surface, color, rect, width=0, border_radius=0,
+    border_top_left_radius=-1, border_top_right_radius=-1,
+    border_bottom_left_radius=-1, border_bottom_right_radius=-1) # Pygame 2
+# if width == 0, (default) fill the rectangle;
+# if width &gt; 0, used for line thickness;
+# if width &lt; 0, nothing will be drawn;
+# border_radius (int) - used for drawing rectangle with rounded corners;
 
 pygame.draw.polygon(surface, color, points, width=0)
 pygame.draw.polygon(screen, red, [(x1, y1), (x2, y2), (x3, y3)])   # trójkąt wypełniony
 
-pygame.draw.circle(surface, color, center, radius, width=0)
+pygame.draw.circle(surface, color, center, radius)
 pygame.draw.circle(screen, blue, (x, y), radius)   # pełne koło
+pygame.draw.circle(surface, color, center, radius, width=0,
+    draw_top_right=None, draw_top_left=None,
+    draw_bottom_left=None, draw_bottom_right=None)   # Pygame 2
 
 pygame.draw.ellipse(surface, color, rect, width=0)
 pygame.draw.ellipse(screen, red, rect)   # elipsa wypełniona
