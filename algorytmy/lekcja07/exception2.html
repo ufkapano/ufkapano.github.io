@@ -226,41 +226,39 @@ pamięcią w wyjątkach i możliwe konflikty.
 object (Py3)
 |
 BaseException
-    +-- BaseExceptionGroup (Py3.11+)
-    +-- SystemExit   # rzucany przez sys.exit()
-    +-- KeyboardInterrupt   # rzucany po naciśnięciu Ctrl+C lub Delete
-    +-- GeneratorExit   # rzucany przez generator.close() i coroutine.close()
-    +-- Exception   # klasa bazowa dla wyjątków wbudowanych i wyjątków użytkownika
-        +-- StopIteration
-        +-- StandardError
-        |    +-- ArithmeticError
-        |    +-- AssertionError
-        |    +-- AttributeError
-        |    +-- NameError
-        |    +-- SyntaxError
-        |        +-- IndentationError
-        |    +-- TypeError
-        |    +-- ValueError
-        |    +-- ImportError
-        |    +-- MemoryError
-        |    +-- RuntimeError
-        |        +-- NotImplementedError
-        |        +-- RecursuionError
-        |    +-- EnvironmentError
-        |        +-- IOError
-        |        +-- OSError
-        |    +-- LookupError
-        |        +-- IndexError
-        |        +-- KeyError
-        |    +-- ExceptionGroup [BaseExceptionGroup] (Py3.11+)
-        |    +-- ...
-        +-- Warning
-            +-- DeprecationWarning [PEP 387]
-            +-- ImportWarning
-            +-- RuntimeWarning
-            +-- SyntaxWarning
-            +-- UserWarning
-            +-- ...
+    +---BaseExceptionGroup (Py3.11+)
+    +---SystemExit   # rzucany przez sys.exit()
+    +---KeyboardInterrupt   # rzucany po naciśnięciu Ctrl+C lub Delete
+    +---GeneratorExit   # rzucany przez generator.close() i coroutine.close()
+    +---Exception   # klasa bazowa dla wyjątków wbudowanych i wyjątków użytkownika
+        +---StopIteration
+        +---StandardError
+        |   +---ArithmeticError
+        |   +---AssertionError
+        |   +---AttributeError
+        |   +---NameError
+        |   +---SyntaxError
+        |   |   +---IndentationError
+        |   +---TypeError
+        |   +---ValueError
+        |   +---ImportError
+        |   +---MemoryError
+        |   +---RuntimeError
+        |   |   +---NotImplementedError
+        |   |   +---RecursuionError
+        |   +---EnvironmentError
+        |   |   +---IOError
+        |   |   +---OSError
+        |   +---LookupError
+        |   |   +---IndexError
+        |   |   +---KeyError
+        |   +---ExceptionGroup [BaseExceptionGroup] (Py3.11+)
+        +---Warning
+            +---DeprecationWarning [PEP 387]
+            +---ImportWarning
+            +---RuntimeWarning
+            +---SyntaxWarning
+            +---UserWarning
 </pre><hr>
 
 <p>Wybrane wyjątki.
@@ -304,6 +302,12 @@ Wspólna klasa bazowa dla <em>IOError</em> i <em>OSError</em>.
 Powstaje kiedy wbudowana operacja lub funkcja otrzymuje argument
 właściwego typu, ale mający niewłaściwą wartość.
 Chodzi o sytuację podobną do tej opisywanej przez <em>IndexError</em>.
+
+<li><em>NotImplementedError</em> -
+Używany w klasach bazowych zdefiniowanych przez użytkownika.
+Metoda abstrakcyjna powinna rzucić ten wyjątek, aby pokazać,
+że metoda powinna być nadpisana (<em>overrided</em>) w klasie potomnej.
+Drugie zastosowanie to wskazanie metody jeszcze nie zaimplementowanej.
 
 </ul>
 

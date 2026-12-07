@@ -17,6 +17,11 @@ do organizowania ułożenia innych widżetów w aplikacji.
 Najlepiej myśleć o ramkach jak o kontenerach dla innych widżetów.
 
 <hr><pre>
+# +------------+
+# | In Frame A |
+# +------------+
+# | In Frame B |
+# +------------+
 # frame1b.py
 import tkinter as tk   # Py3
 
@@ -54,7 +59,7 @@ border_effects = {
 }
 root = tk.Tk()
 
-c = 0
+c = 0   # licznik kolumn
 for relief_name, relief_obj in border_effects.items():
     frame = tk.Frame(root, relief=relief_obj, borderwidth=5)
     frame.grid(row=0, column=c)

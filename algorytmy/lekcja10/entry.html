@@ -11,9 +11,18 @@
 <h3>WPROWADZENIE</h3>
 
 <p>Widżet <em>Entry</em> jest używany do pobrania jednego wiersza tekstu
-od użytkownika, np. nazwiska czy adresu email.
+od użytkownika, np. nazwiska, hasła, czy adresu email.
 
 <hr><pre>
+# +-------+
+# | Name  | row=0, Label
+# +-------+
+# |       | row=1, Entry
+# +-------+
+# | Print | row=2, Button
+# +-------+
+# | Clear | row=3, Button
+# +-------+
 # entry1.py
 import tkinter as tk   # Py3
 
@@ -42,8 +51,9 @@ master=root     # pierwszy argument
 fg="white"   # set the text color to white ('fg' or 'foreground')
 bg="black"   # set the background color to black ('bg' or 'background')
 width=50   # in text units (no height argument)
-show='*'   # for passwords
-state='disabled'   # set the widget readonly
+show='*'   # for passwords (default '')
+state='disabled'   # set the widget readonly (default 'normal')
+state=tk.DISABLED   # set the widget readonly (default tk.NORMAL)
 textvariable=strvar   # a variable linked to the entry
 </pre><hr><pre>
 Operacje
