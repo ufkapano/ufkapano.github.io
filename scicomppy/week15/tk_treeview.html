@@ -6,7 +6,7 @@
 
 <body bgcolor="white" text="black" link="blue" vlink="navy" alink="red">
 
-<h1>Tkinter - TreeView</h1>
+<h1>Tkinter - Treeview</h1>
 
 <p>https://www.pythontutorial.net/tkinter/tkinter-treeview/
 
@@ -24,13 +24,13 @@ from tkinter import ttk
 
 root = tk.Tk()   # root widget
 
-treeview = ttk.Treeview(root)   # empty TreeView
+tree = ttk.Treeview(root)   # empty Treeview
 
-#treeview.grid()   # brak rozciągania
+#tree.grid()   # brak rozciągania
 
 root.columnconfigure(0, weight=1, minsize=100)
 root.rowconfigure(0, weight=1, minsize=100)
-treeview.grid(sticky=tk.NSEW)
+tree.grid(sticky=tk.NSEW)
 
 # Inserted at the root, program chooses iid.
 # tree.insert(parent, index, iid=None, **kw)
@@ -54,7 +54,7 @@ root.mainloop()
 # +---Fiat
 #     +---Panda
 </pre><hr><pre>
-Selected keyword arguments in TreeView()
+Selected keyword arguments in Treeview()
 
 master=root   # the first argument
 iid=None   # item id, an internal name of the item
