@@ -32,7 +32,15 @@ i pojawiają się <strong>kolizje</strong>, czyli dla kluczy
 Kolizje zdarzają się zwykle tym częściej im bardziej zapełniona jest tablica,
 dlatego zwykle tablica jest większa niż spodziewana liczba kluczy.
 Niektóre metody mieszania dobrze działają dla rozmiaru tablicy
-będącym potęgą dwójki, inne dla liczb pierwszych.
+będącym potęgą dwójki, inne dla rozmiaru tablicy będącego liczbą pierwszą.
+
+<p>Obiekty niezmienne w Pythonie są hashowalne i mogą być kluczami
+w słowniku lub elementami zbioru. Wartość wbudowanej funkcji hashującej
+obiektu <em>key</em> znajdujemy przez <em>hash(key)</em>.
+Funkcja <em>hash()</em> wywołuje metodę <em>__hash__</em>.
+<br>W klasach tworzonych przez użytkownika, dla obiektów niezmiennych, 
+zaleca się zaleca się budowanie metody <em>__hash__</em>
+na bazie jakiegoś typu wbudowanego Pythona.
 
 <h3>PROBLEM KOLIZJI</h3>
 
@@ -60,7 +68,15 @@ Metoda ta wymaga dodatkowej pamięci na wskaźniki w tablicy i na listach.
 
 </ul>
 
-<p>Słowniki w Pythonie to tablice hashujące z adresowaniem otwartym.
+<p>Słowniki w Pythonie to tablice hashujące z adresowaniem otwartym
+(właściwie to jest hybryda adresowania liniowego i otwartego).
+Zbiory w Pythonie były pierwotnie implementowane jak słowniki
+z pustymi wartościami, ale później dodano pewne optymalizacje.
+Różnice wynikają z typowych zastosowań tych struktur danych.
+W słownikach zwykle wyszukuje się istniejące klucze, natomiast
+zbiory wykorzystuje się do sprawdzania obecności klucza
+(<em>membership testing</em>), gdzie istnienie i nieistnienie klucza
+jest prawie tak samo prawdopodobne.
 
 </body>
 </html>

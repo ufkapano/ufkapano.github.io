@@ -12,7 +12,8 @@
 
 <p><strong>Listy cykliczne</strong> powiązane pojedyńczo mają łącze 
 ostatniego elementu skierowane na pierwszy element.
-Wydaje się, że ta lista nie powinna pozostawać pusta.
+Wydaje się, że ta lista nie powinna pozostawać pusta,
+bo wtedy kod się komplikuje.
 
 <p>Przykładowym zastosowaniem listy cyklicznej może być przechowywanie
 wierzchołków wielokąta prostego na płaszczyźnie.
@@ -63,7 +64,7 @@ while node != node.next:
     for i in range(m-1):
         node = node.next
     node.next = node.next.next   # wyrzucam node.next
-print("zostaje {}".format(node))
+print("zostaje", node)
 </pre><hr><pre>
 |  head      |  head                |  head                          |
 |   |        |   |                  |   |                            |

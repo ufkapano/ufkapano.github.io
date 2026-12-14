@@ -112,7 +112,8 @@ def count_dlist(pair):   # algorytm klasy O(n)
 </pre><hr><pre>
 def is_empty(pair):
     #return pair[0] is None
-    return pair[1] is None
+    #return pair[1] is None
+    return pair == [None, None]
 </pre><hr><pre>
 def insert_head(pair, node):
     if pair[0]:
@@ -132,7 +133,7 @@ def insert_tail(pair, node):
 </pre><hr><pre>
 def remove_head(pair):   # zwraca node
     if pair[0] is None:
-        raise Exception("pusta lista")
+        raise ValueError("pusta lista")
     elif pair[0] is pair[1]:   # jeden element na liście
         node = pair[0]
         pair[0] = pair[1] = None
@@ -145,7 +146,7 @@ def remove_head(pair):   # zwraca node
 </pre><hr><pre>
 def remove_tail(pair):   # zwraca node
     if pair[0] is None:
-        raise Exception("pusta lista")
+        raise ValueError("pusta lista")
     elif pair[0] is pair[1]:  # jeden na liście
         node = pair[0]
         pair[0] = pair[1] = None

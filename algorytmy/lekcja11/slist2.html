@@ -90,14 +90,14 @@ class SingleList:
         return node   # zwracamy usuwany node
 </pre><hr><pre>
 # Zastosowanie.
-alist = SingleList()
-alist.insert_head(Node(11))   # [11]
-alist.insert_head(Node(22))   # [22, 11]
-alist.insert_tail(Node(33))   # [22, 11, 33]
-print("length {}".format(alist.length))   # odczyt atrybutu
-print("length {}".format(alist.count()))   # wykorzystujemy interfejs
-while not alist.is_empty():   # kolejność 22, 11, 33
-    print("remove head {}".format(alist.remove_head()))
+L = SingleList()
+L.insert_head(Node(11))   # [11]
+L.insert_head(Node(22))   # [22, 11]
+L.insert_tail(Node(33))   # [22, 11, 33]
+print("length", L.length)   # odczyt atrybutu
+print("length", L.count())   # wykorzystujemy interfejs
+while not L.is_empty():   # kolejność 22, 11, 33
+    print("remove head", L.remove_head())
 </pre><hr>
 
 <h3>LISTA POWIĄZANA POJEDYNCZO Z ITERATOREM</h3>
@@ -136,11 +136,11 @@ class SingleList:    # lista jest jednocześnie iteratorem
     next = __next__   # kompatybilność Py2 i Py3
 </pre><hr><pre>
 # Zastosowanie.
-slist = SingleList()
-slist.insert_head(Node(11))   # [11]
-slist.insert_head(Node(22))   # [22, 11]
-slist.insert_tail(Node(33))   # [22, 11, 33]
-for item in slist:   # kolejność 22, 11, 33
+L = SingleList()
+L.insert_head(Node(11))   # [11]
+L.insert_head(Node(22))   # [22, 11]
+L.insert_tail(Node(33))   # [22, 11, 33]
+for item in L:   # kolejność 22, 11, 33
     print(item)
 </pre><hr>
 
