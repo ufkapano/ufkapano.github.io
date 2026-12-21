@@ -14,7 +14,7 @@
 
 <h3>WPROWADZENIE</h3>
 
-<p>Badaniem własności grup zajmuje się teoria grup,
+<p>Badaniem własności grup zajmuje się <strong>teoria grup</strong>,
 która jest działem matematyki.
 
 <h3>DEFINICJA GRUPY</h3>
@@ -51,28 +51,47 @@ Element g nazywa się <strong>generatorem</strong> grupy cyklicznej.
 <p><strong>Podgrupa</strong> H grupy G jest to para (H,*),
 gdzie H jest podzbiorem G, * to działanie w G,
 a (H,*) jest grupą.
-H jest podgrupą właściwą, jeżeli 1 &lt; |H| &lt; |G|.
+<br>H jest <strong>podgrupą właściwą</strong>, jeżeli 1 &lt; |H| &lt; |G|.
 
 <h3>HOMOMORFIZM</h3>
 
-<p><strong>Homomorfizm</strong> dwóch grup (group homomorphism)
-[f: G &rarr; G'; f(a*b) = f(a)*f(b) dla każdego a, b &in; G].
-Jądro homomorfizmu [Ker(f) = f^{-1}({e'})].
+<p><strong>Homomorfizm</strong> dwóch grup (<em>group homomorphism</em>)
+to funkcja f: G &rarr; G', gdzie f(a*b) = f(a)*f(b) dla każdego a, b &in; G.
+<br>Jądro homomorfizmu to zbiór Ker(f) = f^{-1}({e'}).
+Oczywiście e &in; Ker(f), a ogólnie |Ker(f)| &ge; 1.
 
 <p>Izomorfizm = homomorfizm + bijekcja.
 
-<p><strong>Twierdzenie Cayley'a:</strong>
-Każda grupa G rzędu n jest izomorficzna z pewną podgrupą
-grupy symetrycznej S_n.
+<p><strong>Twierdzenie Cayley'a.</strong>
+<br><em>Każda grupa G rzędu n jest izomorficzna z pewną podgrupą
+grupy symetrycznej S_n.</em>
+
+<hr><pre>
+Przykład. Czwórka Kleina, grupa abelowa. 
+Reprezentacja permutacyjna regularna stopnia 4.
++-------+-------+ tabela symetryczna, bo grupa abelowa
+|e a b c|1 2 3 4| f(e) = id
+|a e c b|2 1 4 3| f(a) = (12)(34)
+|b c e a|3 4 1 2| f(b) = (13)(24)
+|c b a e|4 3 2 1| f(c) = (14)(23)
++-------+-------+
+</pre><hr><pre>
+Przykład. Grupa cykliczna C_4, grupa abelowa.
+Reprezentacja permutacyjna regularna stopnia 4.
++---------------+-------+ tabela symetryczna, bo grupa abelowa
+|e  |a  |a^2|a^3|1 2 3 4| f(e) = id
+|a  |a^2|a^3|e  |2 3 4 1| f(a) = (1234)
+|a^2|a^3|e  |a  |3 4 1 2| f(a^2) = (13)(24)
+|a^3|e  |a  |a^2|4 1 2 3| f(a^3) = (1432)
++---------------+-------+
+</pre><hr>
 
 <h3>WARSTWY (COSETS)</h3>
 
 <p>Niech G to grupa, a A i B zbiory zawarte w G. Określamy
-<br>AB := {ab : a &in; A, b &in; B},
-<br>~A := {~a : a &in; A}.
-<br>Jeżeli b &in; G, to
-<br>bA := {b}A,
-<br>Ab := A{b}.
+<br>AB = {ab : a &in; A, b &in; B},
+<br>~A = {~a : a &in; A}.
+<br>Jeżeli b &in; G, to bA = {b}A, Ab = A{b}.
 
 <p>Dla niepustego A mamy własności:
 <br>(i) AG = GA = G,
@@ -90,10 +109,10 @@ grupy symetrycznej S_n.
 (<strong>warstwa lewostronna</strong>).
 Można rozłożyć G na rozłączne warstwy o <strong>równej długości</strong>
 G = H + aH + bH + ... + pH (dla grupy G skończonej).
-The cosets of any subgroup H form a partition of G.
+<br><em>The cosets of any subgroup H form a partition of G.</em>
 
 <p><strong>Twierdzenie Lagrange'a.</strong>
-Rząd podgrupy H jest podzielnikiem rzędu grupy G.
+<br><em>Rząd podgrupy H jest podzielnikiem rzędu grupy G.</em>
 
 <h3>PODGRUPA NIEZMIENNICZA, GRUPA ILORAZOWA</h3>
 
@@ -123,7 +142,7 @@ odrębną klasę (np. element jednostkowy e)
 
 <li>Wszystkie elementy klasy elementów sprzężonych mają ten sam rząd.
 
-<li>Ilość elementów w klasie elementów sprzężonych jest podzielnikiem
+<li>Liczba elementów w klasie elementów sprzężonych jest podzielnikiem
 rzędu grupy G.
 </ul>
 
@@ -162,10 +181,13 @@ G_12 grupa nieabelowa opisana w książce Jamesa i Liebecka
 
 <h3>REPREZENTACJE GRUP</h3>
 
-<p><strong>Reprezentacją grupy</strong> G nazywamy homomorfizm D z grupy G
-w grupę macierzy kwadratowych 
-[D(a*b) = D(a)*D(b) dla a, b &in; G].
-Rozmiar reprezentacji D to rozmiar macierzy.
+<p><strong>Reprezentacją (liniową) grupy</strong> G nazywamy homomorfizm D 
+z grupy G w grupę macierzy kwadratowych.
+<br>Rozmiar reprezentacji D to rozmiar macierzy.
+
+<p><strong>Reprezentacją permutacyjną grupy</strong> G nazywamy homomorfizm D 
+z grupy G w grupę symetryczną S_n.
+<br>Rozmiar reprezentacji D wynosi n.
 
 </body>
 </html>

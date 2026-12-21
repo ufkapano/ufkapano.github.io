@@ -58,11 +58,11 @@ class MyStack {
     std::vector&lt;T&gt; lst;
 public:
     MyStack(std::size_t s=10) { lst.reserve(s); } // default constructor
-    ~MyStack() { lst.clear(); }
-    MyStack(const MyStack& other); // copy constructor
-    MyStack(MyStack&amp;&amp; other); // move constructor
-    MyStack& operator=(const MyStack& other); // copy assignment operator, return *this
-    MyStack& operator=(MyStack&amp;&amp; other); // move assignment operator, return *this
+    ~MyStack() = default;
+    MyStack(const MyStack&amp;) = default; // copy constructor
+    MyStack(MyStack&amp;&amp;) = default; // move constructor
+    MyStack& operator=(const MyStack&amp;) = default; // copy assignment operator, return *this
+    MyStack& operator=(MyStack&amp;&amp;) = default; // move assignment operator, return *this
     bool empty() const { return lst.empty(); } // checks if the container has no elements
     bool full() const { return lst.size() == lst.capacity(); }
     std::size_t size() const { return lst.size(); }

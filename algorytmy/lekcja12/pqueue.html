@@ -18,9 +18,13 @@ która pozwala na przeprowadzenie co najmniej czterech pierwszych operacji:
 <li>Inicjalizacja pustej kolejki (konstruktor).
 <li>Sprawdzenie, czy kolejka jest pusta (is_empty).
 <li>Umieszczenie w kolejce nowego elementu (insert, push).
-<li>Usunięcie z kolejki elementu o największym priorytecie (remove, pop).
+<li>Usunięcie z kolejki elementu o <strong>największym</strong> priorytecie 
+(remove, pop). To jest kolejka priorytetowa <strong>typu max</strong>,
+inaczej <strong>kolejka maksimum</strong>.
+Analogicznie można rozważać <strong>kolejkę minimum</strong>.
 <li>Odczyt liczby elementów w kolejce (size).
-<li>Odczytanie elementu o największym priorytecie bez usuwania go z kolejki (top).
+<li>Odczytanie elementu o <strong>największym</strong> priorytecie 
+bez usuwania go z kolejki (top).
 <li>Zmiana priorytetu arbitralnie wskazanego elementu.
 <li>Usunięcie arbitralnie wskazanego elementu.
 <li>Połączenie dwóch kolejek priorytetowych w jedną.
@@ -77,7 +81,7 @@ określanym w chwili tworzenia kolejki.
 #from Queue import PriorityQueue   # Py2
 from queue import PriorityQueue   # Py3
 
-pq = PriorityQueue()
+pq = PriorityQueue()   # kolejka minimum
 # pq.put((priority, item))
 # _, item = pq.get()   # lowest first
 # pq.empty()   # czy pusta
@@ -85,7 +89,7 @@ pq = PriorityQueue()
 import heapq
 
 H = []   # zwykła lista Pythona
-# heapq.heappush(H, item)
+# heapq.heappush(H, item)   # kopiec minimum
 # item = heapq.heappop(H)   # lowest first
 # len(H) == 0   # czy pusta
 </pre><hr>

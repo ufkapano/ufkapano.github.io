@@ -73,20 +73,30 @@ class Group(set):
 # 0-1
 # | |
 # 3-2
+
 N = 4
 G = Group(N)
-# Dodajemy dwa obroty.
+# Dodajemy dwa obroty (generatory grupy).
 R1 = Perm(N, [1, 0, 3, 2])   # oś obrotu pionowa
 R2 = Perm(N, [3, 2, 1, 0])   # oś obrotu pozioma
 G.insert(R1)
 G.insert(R2)
 # Wygeneruje się obrót o 180 stopni, permutacja [2, 3, 0, 1].
+
 print(G)   # dziedziczone po słownikach
-assert G.order() == 4   # rząd grupy D_2
+# Group({Perm(4, data=[3, 2, 1, 0]), Perm(4, data=[0, 1, 2, 3]),
+#        Perm(4, data=[2, 3, 0, 1]), Perm(4, data=[1, 0, 3, 2])})
+
+assert G.order() == 4   # rząd grupy D_2, izomorficznej z czwórką Kleina
 assert Perm(N) in G
 assert Perm(N, [1, 0, 2, 3]) not in G
-for perm in G.iterperms():
-    print("{} {}".format(perm, perm.label()))
+#for perm in G.iterperms():
+for perm in G:   # grupa to rodzaj zbioru, więc jest iterowalna
+    print(perm, perm.label())
+# [3, 2, 1, 0] 3210
+# [0, 1, 2, 3] 0123
+# [2, 3, 0, 1] 2301
+# [1, 0, 3, 2] 1032
 </pre><hr>
 
 </body>

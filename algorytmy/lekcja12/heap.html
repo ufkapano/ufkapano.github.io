@@ -25,7 +25,9 @@ Lepszym rozwiązaniem jest zastosowanie stert.
 
 <p><strong>Sterta</strong> lub <strong>kopiec</strong> (ang. <em>heap</em>) 
 jest to drzewo (zwykle binarne) zorganizowane tak, 
-że można szybko pobrać węzeł o największej wartości. 
+że można szybko pobrać węzeł o <strong>największej</strong> wartości. 
+Jest to <strong>kopiec maksimum</strong> (<em>max-heap</em>),
+analogicznie definiujemy <strong>kopiec minimum</strong> (<em>min-heap</em>).
 Koszty takiego rozwiązania są mniejsze
 od kosztów zachowywania posortowanych danych.
 Każdy węzeł dziecko ma wartość mniejszą (lub równą) od rodzica.
@@ -33,7 +35,7 @@ Węzeł główny ma wartość największą w całym drzewie.
 
 <p>Ograniczenie porządku kopcowego można nałożyć na każde drzewo,
 ale jest ono szczególnie wygodne w przypadku pełnego drzewa binarnego.
-Sterty są zrównoważone lewostronnie, czyli poziomy wypełniamy
+Sterty są <strong>zrównoważone lewostronnie</strong>, czyli poziomy wypełniamy
 kolejno od lewej strony.
 Szczególnie dobrym sposobem zapisu stert jest zapisywanie ich 
 w ciągłej tablicy.
@@ -187,7 +189,7 @@ elementy, czas budowy kopca jest liniowy.
 
 <h3>HEAPSORT</h3>
 
-<p>Algorytm sortowania przez kopcowanie (sortowanie stogowe)
+<p>Algorytm <strong>sortowania przez kopcowanie</strong> (sortowanie stogowe)
 wykorzystuje strukturę danych zwaną kopcem.
 Jest to poprawione sortowanie przez wybór. 
 Algorytm jest klasy O(N*log(N)) i jest niestabilny.
@@ -256,6 +258,8 @@ szczególnie dla małych k. Wystarczy zatrzymać algorytm
 sortowania przez kopcowanie po wybraniu z kopca k elementów.
 
 <h3>STERTY W PYTHONIE</h3>
+
+<p>W Pythonie mamy do dyspozycji <strong>kopiec minimum</strong>.
 
 <hr><pre>
 import heapq
