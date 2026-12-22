@@ -20,15 +20,18 @@ ale prezentuje wiele aspektów programowania w Pythonie.
 <h3>IMPLEMENTACJA</h3>
 
 <hr><pre>
+# Moduł setgroups.py
+
 from perms import Perm
 
 class Group(set):
     """Klasa reprezentująca grupę permutacji."""
 
-    def __init__(self, size):
+    def __init__(self, perm):
         """Tworzenie trywialnej grupy permutacji rzedu 1."""
-        self.size = size        # rozmiar permutacji w grupie
-        self.add(Perm(self.size))
+        assert perm.is_identity()
+        self.size = perm.size   # rozmiar permutacji w grupie
+        self.add(perm)
 
     # __str__ dziedziczone z set
 
@@ -67,7 +70,6 @@ class Group(set):
     def is_trivial(self):
         """Test if the group is trivial."""
         return len(self) == 1
-
 </pre><hr><pre>
 # Przykład zastosowania: symetrie prostokąta.
 # 0-1
@@ -75,28 +77,28 @@ class Group(set):
 # 3-2
 
 N = 4
-G = Group(N)
+E = Perm(range(N))   # identyczność
+G = Group(E)
 # Dodajemy dwa obroty (generatory grupy).
-R1 = Perm(N, [1, 0, 3, 2])   # oś obrotu pionowa
-R2 = Perm(N, [3, 2, 1, 0])   # oś obrotu pozioma
+R1 = Perm([1, 0, 3, 2])   # oś obrotu pionowa
+R2 = Perm([3, 2, 1, 0])   # oś obrotu pozioma
 G.insert(R1)
 G.insert(R2)
 # Wygeneruje się obrót o 180 stopni, permutacja [2, 3, 0, 1].
 
 print(G)   # dziedziczone po słownikach
-# Group({Perm(4, data=[3, 2, 1, 0]), Perm(4, data=[0, 1, 2, 3]),
-#        Perm(4, data=[2, 3, 0, 1]), Perm(4, data=[1, 0, 3, 2])})
+# Group({Perm((3, 2, 1, 0)), Perm((0, 1, 2, 3)), Perm((2, 3, 0, 1)), Perm((1, 0, 3, 2))})
 
 assert G.order() == 4   # rząd grupy D_2, izomorficznej z czwórką Kleina
-assert Perm(N) in G
-assert Perm(N, [1, 0, 2, 3]) not in G
+assert E in G
+assert Perm([1, 0, 2, 3]) not in G
 #for perm in G.iterperms():
 for perm in G:   # grupa to rodzaj zbioru, więc jest iterowalna
-    print(perm, perm.label())
-# [3, 2, 1, 0] 3210
-# [0, 1, 2, 3] 0123
-# [2, 3, 0, 1] 2301
-# [1, 0, 3, 2] 1032
+    print(repr(perm), perm.label())
+# Perm((3, 2, 1, 0)) 3210
+# Perm((0, 1, 2, 3)) 0123
+# Perm((2, 3, 0, 1)) 2301
+# Perm((1, 0, 3, 2)) 1032
 </pre><hr>
 
 </body>

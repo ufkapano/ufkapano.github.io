@@ -20,30 +20,34 @@ arXiv:math/9201304 [math.GR].
 
 <p>Podana implementacja przy pierwszym przebiegu wyznacza zwykle zbyt
 dużą liczbę silnych generatorów. Dlatego warto uzyskane silne generatory
-wstawić jeszcze raz do algorytmu, w kolejności rosnącego perm.max().
+wstawić jeszcze raz do algorytmu, w kolejności rosnącego <em>perm.max()</em>.
 
 <hr><pre>
+# Moduł simsgroups.py
+
 from perms import Perm
 
 class Group:
     """The class defining a perm group."""
 
-    def __init__(self, size):
+    def __init__(self, perm):
         """Load up a Group instance."""
-        self.size = size   # rozmiar permutacji w grupie
+        assert perm.is_identity()
+        self.size = perm.size   # rozmiar permutacji w grupie
+        self.E = Perm(range(self.size))
         # Inicjalizacja struktur.
         self.Sigma = [(k+1) * [None] for k in range(self.size)]
         # Lista Sigma[k] zawiera co najmniej identyczność.
         for k in range(self.size):
-            self.Sigma[k][k] = Perm(self.size)   # identyczność sigma_kk
+            self.Sigma[k][k] = self.E   # identyczność sigma_kk
         # Silne generatory.
-        self.all_Sigma = [Perm(self.size)]   # E też dodam raz
+        self.all_Sigma = [self.E]   # E też dodam raz
         self.all_T = []
 
     def __str__(self):
         """Return a string representation of the group."""
         t = len(self.all_T)
-        return "Group({}) with {} strong generators".format(self.size, t)
+        return "Group with size {0} and {1} strong generators".format(self.size, t)
 
     def order(self):
         """Return the group order."""
@@ -114,7 +118,7 @@ class Group:
         while True:
             # M2. Odwiedziny.
             if all(self.Sigma[k][a[k]] is not None for k in range(self.size)):
-                perm = Perm(self.size)
+                perm = self.E
                 for k in range(self.size):
                     perm = self.Sigma[k][a[k]] * perm
                 yield perm
@@ -134,7 +138,6 @@ class Group:
         """Test if the group is trivial."""
         return self.order() == 1
 </pre><hr>
-
 
 </body>
 </html>
